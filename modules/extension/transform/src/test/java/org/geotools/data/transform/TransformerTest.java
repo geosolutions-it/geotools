@@ -21,6 +21,7 @@ import static org.junit.Assert.assertNotNull;
 
 import org.geotools.data.Query;
 import org.junit.Test;
+import org.opengis.filter.sort.SortBy;
 import org.opengis.filter.sort.SortOrder;
 
 public class TransformerTest extends AbstractTransformTest {
@@ -37,6 +38,20 @@ public class TransformerTest extends AbstractTransformTest {
         assertNotNull(transformedQuery.getSortBy());
         assertEquals(1, transformedQuery.getSortBy().length);
         assertEquals("state_name", transformedQuery.getSortBy()[0].getPropertyName().toString());
+    }
+
+    @Test
+    public void testTransformedSortBy_naturalOrder() throws Exception {
+        TransformFeatureSource transformedSource = (TransformFeatureSource) transformWithRename();
+
+        Query query = new Query(Query.ALL);
+        query.setSortBy(SortBy.NATURAL_ORDER);
+
+        Query transformedQuery = transformedSource.transformer.transformQuery(query);
+        assertNotNull(transformedQuery);
+        assertNotNull(transformedQuery.getSortBy());
+        assertEquals(1, transformedQuery.getSortBy().length);
+        assertEquals(SortBy.NATURAL_ORDER, transformedQuery.getSortBy()[0]);
     }
 
     @Test
