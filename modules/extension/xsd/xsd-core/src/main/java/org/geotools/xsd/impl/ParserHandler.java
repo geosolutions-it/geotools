@@ -606,7 +606,7 @@ public class ParserHandler extends DefaultHandler2 {
                         if (isValidating()) {
                             try {
                                 Schemas.validateImportsIncludes(
-                                        location, locators, resolvers, entityResolver);
+                                        location, locators, resolvers, uriHandlers, entityResolver);
                             } catch (IOException e) {
                                 throw (SAXException)
                                         new SAXException("error validating").initCause(e);
