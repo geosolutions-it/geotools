@@ -34,6 +34,9 @@ import java.util.logging.Logger;
 import javax.sql.DataSource;
 import org.geotools.data.DataStoreFinder;
 import org.geotools.data.FeatureReader;
+import org.geotools.data.QueryCapabilities;
+import org.geotools.data.simple.SimpleFeatureSource;
+import org.geotools.data.store.ContentFeatureSource.ContentQueryCapabilities;
 import org.geotools.feature.FeatureCollection;
 import org.geotools.feature.FeatureIterator;
 import org.geotools.feature.NameImpl;
@@ -178,6 +181,14 @@ public abstract class JDBCTestSupport extends OnlineTestSupport {
     protected void disconnect() throws Exception {
         setup.tearDown();
         dataStore.dispose();
+    }
+
+    /**
+     * Returns the capabilities of the store behind the source, without the sorts the source adds in
+     * memory
+     */
+    protected QueryCapabilities getStoreCapabilities(SimpleFeatureSource source) {
+        return ((ContentQueryCapabilities) source.getQueryCapabilities()).getStoreCapabilities();
     }
 
     /**

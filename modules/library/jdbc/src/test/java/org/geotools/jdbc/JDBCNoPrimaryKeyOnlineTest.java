@@ -23,6 +23,7 @@ import static org.junit.Assert.fail;
 
 import org.geotools.data.DataUtilities;
 import org.geotools.data.FeatureStore;
+import org.geotools.data.QueryCapabilities;
 import org.geotools.data.Transaction;
 import org.geotools.data.simple.SimpleFeatureCollection;
 import org.geotools.data.simple.SimpleFeatureIterator;
@@ -31,6 +32,7 @@ import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.junit.Test;
 import org.opengis.feature.simple.SimpleFeatureType;
 import org.opengis.filter.FilterFactory;
+import org.opengis.filter.sort.SortBy;
 
 public abstract class JDBCNoPrimaryKeyOnlineTest extends JDBCTestSupport {
 
@@ -95,5 +97,12 @@ public abstract class JDBCNoPrimaryKeyOnlineTest extends JDBCTestSupport {
         }
 
         assertFalse(dataStore.getFeatureSource(tname(LAKE)) instanceof FeatureStore);
+    }
+
+    @Test
+    public void testNativeSorting() throws Exception {
+        QueryCapabilities store = getStoreCapabilities(dataStore.getFeatureSource(tname(LAKE)));
+        assertFalse(store.supportsSorting(SortBy.NATURAL_ORDER));
+        assertFalse(store.supportsSorting(SortBy.REVERSE_ORDER));
     }
 }

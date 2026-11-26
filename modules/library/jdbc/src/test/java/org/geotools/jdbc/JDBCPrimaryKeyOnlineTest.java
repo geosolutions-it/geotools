@@ -28,6 +28,7 @@ import org.geotools.data.DataUtilities;
 import org.geotools.data.FeatureReader;
 import org.geotools.data.FeatureStore;
 import org.geotools.data.Query;
+import org.geotools.data.QueryCapabilities;
 import org.geotools.data.simple.SimpleFeatureCollection;
 import org.geotools.factory.CommonFactoryFinder;
 import org.geotools.feature.simple.SimpleFeatureBuilder;
@@ -40,6 +41,7 @@ import org.opengis.feature.type.AttributeDescriptor;
 import org.opengis.filter.Filter;
 import org.opengis.filter.FilterFactory;
 import org.opengis.filter.Id;
+import org.opengis.filter.sort.SortBy;
 
 public abstract class JDBCPrimaryKeyOnlineTest extends JDBCTestSupport {
 
@@ -66,6 +68,14 @@ public abstract class JDBCPrimaryKeyOnlineTest extends JDBCTestSupport {
         assertPrimaryKeyValues(features, 3);
         addFeature(fs.getSchema(), fs);
         assertPrimaryKeyValues(features, 4);
+    }
+
+    /** The feature store returns the capabilities of its feature source. */
+    @Test
+    public void testNativeSorting() throws Exception {
+        QueryCapabilities store = getStoreCapabilities(dataStore.getFeatureSource(tname("noninc")));
+        assertTrue(store.supportsSorting(SortBy.NATURAL_ORDER));
+        assertTrue(store.supportsSorting(SortBy.REVERSE_ORDER));
     }
 
     @Test
