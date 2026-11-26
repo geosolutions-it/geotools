@@ -24,6 +24,7 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.geotools.data.Query;
+import org.geotools.data.simple.SimpleFeatureCollection;
 import org.geotools.data.simple.SimpleFeatureReader;
 import org.geotools.data.simple.SimpleFeatureSource;
 import org.geotools.feature.FeatureIterator;
@@ -124,10 +125,11 @@ class VectorMosaicFeatureReader implements SimpleFeatureReader {
         SimpleFeatureSource granuleSource = null;
         while ((granuleSource = granuleSourceProvider.getNextGranuleSource()) != null) {
             delegateFeature = granuleSourceProvider.getDelegateFeature();
-            Query granuleQuery = granuleSourceProvider.getGranuleQuery();
 
             // gran the next granule iterator and look for the next granule
-            granuleIterator = granuleSource.getFeatures(granuleQuery).features();
+            SimpleFeatureCollection granuleFeatures =
+                    granuleSourceProvider.getGranuleFeatures(granuleSource);
+            granuleIterator = granuleFeatures.features();
             while (granuleIterator.hasNext()) {
                 nextGranule = readNext();
                 if (nextGranule != null) return true;
