@@ -41,7 +41,8 @@ public class VectorMosaicStoreFactoryTest extends VectorMosaicTest {
                         VectorMosaicStoreFactory.NAMESPACE,
                         VectorMosaicStoreFactory.REPOSITORY_PARAM,
                         VectorMosaicStoreFactory.CONNECTION_PARAMETER_KEY,
-                        VectorMosaicStoreFactory.PREFERRED_DATASTORE_SPI));
+                        VectorMosaicStoreFactory.PREFERRED_DATASTORE_SPI,
+                        VectorMosaicStoreFactory.REJECT_FULL_SCAN_SORT));
     }
 
     @Test
