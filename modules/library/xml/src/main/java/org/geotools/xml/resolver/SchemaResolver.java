@@ -242,7 +242,7 @@ public class SchemaResolver {
                 getEntityResolver().resolveEntity(null, location);
                 resolvedLocation = cache.resolveLocation(location);
             } catch (SAXException | IOException e) {
-                throw new RuntimeException("Failed to resolve %s".formatted(location), e);
+                throw new RuntimeException("Failed to resolve " + location, e);
             }
         }
         // Fail if still not resolved.
