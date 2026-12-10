@@ -302,6 +302,7 @@ public class GeoPackage implements Closeable {
      *
      * <p>This method creates all the necessary metadata tables.
      */
+    @SuppressWarnings("PMD.CloseResource") // liteCx is the caller's connection, unwrapped
     static void init(Connection cx) throws SQLException {
         // init portion requiring native connection
         SQLiteConnection liteCx = unwrapConnection(cx);

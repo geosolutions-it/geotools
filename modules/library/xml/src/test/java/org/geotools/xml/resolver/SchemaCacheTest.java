@@ -22,8 +22,6 @@ import static org.junit.Assert.assertTrue;
 import java.io.File;
 import java.io.PrintWriter;
 import java.net.URI;
-import java.nio.charset.StandardCharsets;
-import org.geotools.http.commons.MultithreadedHttpClientFactory;
 import org.geotools.util.NullEntityResolver;
 import org.geotools.util.URLs;
 import org.junit.Assert;
@@ -66,7 +64,8 @@ public class SchemaCacheTest {
                         "../cache");
         SchemaResolver resolver = new SchemaResolver(new SchemaCache(cacheDirectory, false));
         resolver.setEntityResolver(NullEntityResolver.INSTANCE);
-        String resolvedLocation = resolver.resolve("http://schemas.example.org/cache-test/cache-test.xsd");
+        String resolvedLocation =
+                resolver.resolve("http://schemas.example.org/cache-test/cache-test.xsd");
         Assert.assertTrue(resolvedLocation.startsWith("file:"));
         Assert.assertTrue(resolvedLocation.endsWith("cache-test.xsd"));
         Assert.assertTrue(URLs.urlToFile((new URI(resolvedLocation)).toURL()).exists());

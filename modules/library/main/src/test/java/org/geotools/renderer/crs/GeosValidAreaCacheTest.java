@@ -22,8 +22,10 @@ import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertSame;
 
 import java.util.concurrent.TimeUnit;
+import java.util.logging.Logger;
 import org.geotools.referencing.CRS;
 import org.geotools.referencing.factory.ReferencingObjectFactory;
+import org.geotools.util.logging.Logging;
 import org.junit.Ignore;
 import org.junit.Test;
 import org.locationtech.jts.geom.Geometry;
@@ -31,6 +33,8 @@ import org.opengis.referencing.crs.CoordinateReferenceSystem;
 
 /** Checks that the valid area cache keys on the projection parameters, and only on those. */
 public class GeosValidAreaCacheTest {
+
+    private static final Logger LOGGER = Logging.getLogger(GeosValidAreaCacheTest.class);
 
     private static final double GEOSTATIONARY_HEIGHT = 35785831;
 
@@ -109,7 +113,7 @@ public class GeosValidAreaCacheTest {
         CoordinateReferenceSystem geos = geos(0, GEOSTATIONARY_HEIGHT);
         timeLookups(geos); // warmup, also populates the entry
         long millis = TimeUnit.NANOSECONDS.toMillis(timeLookups(geos));
-        System.out.printf("%d warm lookups: %d ms%n", BENCHMARK_LOOKUPS, millis);
+        LOGGER.info(BENCHMARK_LOOKUPS + " warm lookups: " + millis + " ms");
     }
 
     /** Wall clock nanos for {@link #BENCHMARK_LOOKUPS} lookups of an already cached valid area. */

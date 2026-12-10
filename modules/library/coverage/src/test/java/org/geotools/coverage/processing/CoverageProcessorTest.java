@@ -116,7 +116,8 @@ public class CoverageProcessorTest {
         CoverageProcessor processor = new CoverageProcessor();
         timeLookups(processor); // warmup, so the measured run finds the lookup path compiled
         long millis = TimeUnit.NANOSECONDS.toMillis(timeLookups(processor));
-        System.out.printf("%d threads x %d lookups: %d ms%n", THREADS, BENCHMARK_LOOKUPS, millis);
+        CoverageProcessor.LOGGER.info(
+                THREADS + " threads x " + BENCHMARK_LOOKUPS + " lookups: " + millis + " ms");
     }
 
     /** Wall clock nanos for every thread to complete {@link #BENCHMARK_LOOKUPS} lookups. */
