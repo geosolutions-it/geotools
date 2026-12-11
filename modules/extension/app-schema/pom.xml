@@ -65,4 +65,19 @@
     <module>sample-data-access</module>
   </modules>
 
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <!-- The default entity resolver rejects the local schema files these tests use, and fetches http schemas from the network. -->
+          <systemPropertyVariables>
+            <org.xml.sax.EntityResolver>org.geotools.util.NullEntityResolver</org.xml.sax.EntityResolver>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
 </project>

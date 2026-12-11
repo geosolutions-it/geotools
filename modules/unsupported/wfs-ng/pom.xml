@@ -215,6 +215,10 @@
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>
           <argLine>-Dfile.encoding=UTF-8</argLine>
+          <!-- The default entity resolver rejects the local schema files these tests use, and fetches http schemas from the network. -->
+          <systemPropertyVariables>
+            <org.xml.sax.EntityResolver>org.geotools.util.NullEntityResolver</org.xml.sax.EntityResolver>
+          </systemPropertyVariables>
         </configuration>
       </plugin>
     </plugins>
